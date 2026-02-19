@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>737 超商</title>
+<!-- favicon -->
+  <link rel="icon" href="pxh6w-wjfrj-001.ico" type="image/png">
+</head>
+<style>
+  body { margin:0; font-family:"Microsoft JhengHei",sans-serif; background:#f5f5f5; }
+  header { background:#2f7d32; color:white; text-align:center; padding:50px 20px; }
+  header h1 { margin:0; font-size:40px; }
+  header p { margin-top:10px; font-size:18px; }
+  nav { background:#388e3c; position:sticky; top:0; z-index:100; }
+  nav ul { display:flex; justify-content:center; list-style:none; padding:10px 0; margin:0; }
+  nav li { margin:0 20px; }
+  nav a { color:white; text-decoration:none; font-weight:bold; }
+  nav a:hover { text-decoration:underline; }
+  section { background:white; margin:20px 8%; padding:30px; border-radius:10px; scroll-margin-top:80px; }
+  section h2 { text-align:center; margin-bottom:20px; }
+  .category-nav { text-align:center; margin-bottom:20px; }
+  .category-nav button { margin:5px; padding:8px 15px; font-weight:bold; border:none; background:#4caf50; color:white; border-radius:5px; cursor:pointer; transition:0.3s; }
+  .category-nav button:hover, .category-nav button.active { background:#2e7d32; }
+  .daily-subcategories { display:none; text-align:center; margin-bottom:20px; display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:10px; }
+  .daily-subcategories button { margin:5px; padding:10px 5px; border:none; background:#81c784; color:white; border-radius:20px; cursor:pointer; font-weight:bold; transition:0.3s; }
+  .daily-subcategories button:hover, .daily-subcategories button.active { background:#388e3c; }
+  .products-container { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:20px; justify-items:center; }
+  .product { background:#fff; border-radius:12px; overflow:hidden; box-shadow:0 2px 6px rgba(0,0,0,0.12); text-align:center; cursor:pointer; transition: transform 0.3s ease, box-shadow 0.3s ease; }
+  .product:hover { transform:translateY(-8px) scale(1.05); box-shadow:0 12px 28px rgba(0,0,0,0.25); }
+  .product img { width:150px; aspect-ratio:1/1; object-fit:contain; display:block; margin:15px auto 5px; }
+  .product p { padding:10px; font-weight:bold; }
+  #cartModal { display:none; position:fixed; z-index:200; left:0; top:0; width:100%; height:100%; background:rgba(0,0,0,0.5); justify-content:center; align-items:center; }
+  #cartContent { background:white; padding:20px; border-radius:12px; width:80%; max-width:500px; }
+  #cartContent h3 { text-align:center; }
+  #cartContent ul { list-style:none; padding:0; }
+  #cartContent li { margin-bottom:8px; }
+  #closeCart { display:block; margin:10px auto 0; padding:5px 15px; background:#2f7d32; color:white; border:none; border-radius:5px; cursor:pointer; }
+</style>
+</head>
+<body>
+<header>
+  <h1>737 超商</h1>
+  <p>社區生活的好鄰居</p>
+</header>
+
+<nav>
+  <ul>
+    <li><a href="#about">關於我們</a></li>
+    <li><a href="#products">商品一覽</a></li>
+    <li><a href="#service">社區服務</a></li>
+    <li><a href="#feature">創新特色</a></li>
+    <li><a href="#contact">聯絡我們</a></li>
+    <li><button id="cartBtn" style="background-color:#ffc107;color:black;border:none;padding:5px 10px;border-radius:5px;">購物車</button></li>
+  </ul>
+</nav>
+
+<section id="about">
+  <h2>關於我們</h2>
+  <p>737 超商成立超過 31 年，位於社區內，主要服務周邊居民與家庭客群，提供菸酒、雜糧、米、生活百貨及調味料等民生必需品，致力於提供便利、親切的購物環境。</p>
+</section>
+
+<section id="products">
+  <h2>商品一覽</h2>
+  <div class="category-nav">
+    <button class="category-btn" data-category="drink">飲料</button>
+    <button class="category-btn" data-category="snack">零食</button>
+    <button class="category-btn" data-category="instant">泡麵</button>
+    <button class="category-btn" data-category="eat">罐頭</button>
+    <button class="category-btn" data-category="sweet">果醬</button>
+    <button class="category-btn" data-category="zero">火鍋料</button>
+    <button class="category-btn" data-category="daily">日用品</button>
+    <button class="category-btn" data-category="seasoning">調味料</button>
+    <button class="category-btn" data-category="dog">寵物飼料</button>
+  </div>
+  <div class="daily-subcategories"></div>
+  <div class="products-container"></div>
+</section>
+
+<section id="service">
+  <h2>社區服務</h2>
+  <ul>
+    <li>代收代付服務</li>
+    <li>提供在地居民便利採購</li>
+    <li>協助社區小型活動</li>
+  </ul>
+</section>
+
+<section id="feature">
+  <h2>創新特色</h2>
+  <ul>
+    <li>社區熟客優惠制度</li>
+    <li>季節性促銷與節慶活動</li>
+    <li>親切店員提供即時協助</li>
+  </ul>
+</section>
+
+<section id="contact">
+  <h2>聯絡我們</h2>
+  <p>地址：台北市內湖區內湖路一段737巷51弄3號1樓</p>
+  <p>電話：(02)26579130</p>
+  <p>Email：737super@example.com</p>
+</section>
+
+<div id="cartModal">
+  <div id="cartContent">
+    <h3>購物車</h3>
+    <ul id="cartList"></ul>
+    <button id="closeCart">關閉</button>
+  </div>
+</div>
+
+<script>
+// 商品資料
+ // 商品資料
+  const productsData = {
+    drink: [
+      { img: "喝/愛之味 健康油切分解茶.png", name: "分解茶系列" },
+      { img: "喝/每朝健康.png", name: "每朝健康系列" },
+      { img: "喝/原萃.png", name: "原萃系列" },
+      { img: "喝/茶裏王.png", name: "茶裏王系列" },
+      { img: "喝/日本北海道乳源 可爾必思.png", name: "可爾必思系列"},
+      { img: "喝/台灣森永新口味上市 威德in果凍能量飲 .png", name: "威德in果凍能量飲系列" },
+      { img: "喝/即飲果醋飲料.png", name: "即飲果醋系列" },
+      { img: "喝/原萃 無糖冷萃茶.png", name: "冷萃系列" },
+      { img: "喝/泰山 Cheers mini 氣泡水.png", name: "泰山 Cheers mini 氣泡水" },
+      { img: "喝/舒跑 運動飲料.png", name: "舒跑" }
+    ],
+    snack: [
+      { img: "吃/LOTTE小熊餅乾.png", name: "LOTTE小熊餅乾系列" },
+      { img: "吃/oreo.png", name: "OREO系列" },
+      { img: "吃/樂連連.png", name: "樂連連系列" },
+      { img: "吃/品客.png", name: "品客系列" },
+      { img: "吃/丹尼船長米米花.png", name: "丹尼船長米米花系列" },
+      { img: "吃/自然之鹽.png", name: "自然之顏蘇打餅乾系列" },
+      { img: "吃/湖池屋.png", name: "湖池屋系列" },
+      { img: "吃/樂事.png", name: "樂事系列" },
+      { img: "吃/波的多.png", name: "波的多系列" },
+      { img: "吃/旺仔小饅頭.png", name: "旺仔小饅頭系列" },
+      { img: "吃/pockey.png", name: "pockey系列" },
+      { img: "吃/台灣森永 嗨啾軟糖.png", name: "嗨啾軟糖系列" },
+      { img: "吃/麥提莎.png", name: "麥提莎系列" }
+    ],
+    instant: [
+      { img: "泡麵/雙響炮.png", name: "雙響炮系列" },
+      { img: "泡麵/火雞麵.png", name: "火雞麵系列" },
+      { img: "泡麵/合味道.png", name: "合味道系列" },
+      { img: "泡麵/金拉麵.png", name: "金拉麵系列" },
+      { img: "泡麵/阿Q.png", name: "阿Q桶麵系列" },
+      { img: "泡麵/一度贊碗麵系列.png", name: "一度贊碗麵系列" },
+      { img: "泡麵/統一麵.png", name: "統一麵系列" },
+      { img: "泡麵/素飄香.png", name: "素飄香系列" },
+      { img: "泡麵/拉麵道.png", name: "拉麵道系列" },
+      { img: "泡麵/大補帖 風味碗細麵.png", name: "大補帖 風味碗細麵列" },
+      { img: "泡麵/來一客.png", name: "來一客系列" }
+    ],
+    eat: [
+      { img: "罐頭/綠巨人 玉米粒.png", name: "綠巨人 玉米粒系列" },
+      { img: "罐頭/新東陽 味噌鯖魚.png", name: "新東陽 味噌鯖魚" },
+      { img: "罐頭/新東陽 肉醬.png", name: "新東陽 肉醬" },
+      { img: "罐頭/新東陽 水煮鮪魚片.png", name: "新東陽 水煮鮪魚片" },
+      { img: "罐頭/愛之味 經典醬菜.png", name: "愛之味 經典醬菜"},
+      { img: "罐頭/里仁 剝皮辣椒.png", name: "里仁 剝皮辣椒" },
+      { img: "罐頭/同榮 辣味紅燒鰻.png", name: "同榮 辣味紅燒鰻" },
+      { img: "罐頭/同榮 紅平二號 番茄汁鯖魚.png", name: "同榮 紅平二號 番茄汁鯖魚" }
+    ],
+    sweet: [
+      { img: "果醬/吉比 Skippy 花生醬.png", name: "吉比 Skippy 花生醬" },
+      { img: "果醬/芝初 黑芝麻醬.png", name: "芝初 黑芝麻醬" },
+      { img: "果醬/新竹福源 抹醬系列.png", name: "新竹福源 抹醬系列" },
+      { img: "果醬/統一生機 芝麻醬.png", name: "統一生機 芝麻醬" },
+      { img: "果醬/義美 果粒醬.png", name: "義美 果粒醬" },
+      { img: "果醬/聖桃園 ST DALFOUR 法國進口果醬.png", name: "聖桃園 ST DALFOUR 法國進口果醬" },
+      { img: "果醬/壽滿趣 Forty Thieves紐西蘭頂級堅果醬.png", name: "壽滿趣 Forty Thieves紐西蘭頂級堅果醬" },
+      { img: "果醬/Lotus 比利時蓮花香滑抹醬.png", name: "比利時蓮花香滑抹醬" },
+      { img: "果醬/Nestle 雀巢 鷹牌煉乳.png", name: "雀巢 鷹牌煉乳" },
+      { img: "果醬/Vilson 米森 無加糖草莓果醬.png", name: "米森 無加糖草莓果醬" }
+      
+    ],
+    dog: [
+      { img: "寵物飼料/耐吉斯 Energy能量碗系列 .png", name: "Energy能量碗系列" },
+      { img: "寵物飼料/葛莉思 貓食.png", name: "葛莉思 貓食" },
+      { img: "寵物飼料/Blue Bay 倍力 S30低敏配方犬用狗飼料.png", name: "倍力 S30低敏配方犬用狗飼料" },
+      { img: "寵物飼料/Blue Bay 倍力全護低敏貓糧.png", name: "倍力 全護低敏貓糧" },
+      { img: "寵物飼料/Cherie 法麗 全照護主食罐.png", name: "法麗 全照護主食罐" },
+      { img: "寵物飼料/DAN 丹 犬罐頭 .png", name: "丹 犬罐頭" },
+      { img: "寵物飼料/MDARYN 喵樂 貓罐鮪魚燒機能系列.png", name: "貓罐鮪魚燒機能系列" },
+      { img: "寵物飼料/Ownat 歐娜特頂級系列 CARE機能照護配方.png", name: "歐娜特頂級系列 CARE機能照護配方" },
+      { img: "寵物飼料/TOMA-PRO 優格 經典系列狗飼料.png", name: "優格 經典系列狗飼料" },
+      { img: "寵物飼料/Wealtz 維爾滋韓國 無穀天然貓糧.png", name: "維爾滋韓國 無穀天然貓糧" },
+    ],
+    zero: [
+      { img: "火鍋料/桂冠花枝餃.png", name: "桂冠花枝餃" },
+      { img: "火鍋料/桂冠蛋餃.png", name: "桂冠蛋餃" },
+      { img: "火鍋料/桂冠魚餃.png", name: "桂冠魚餃" },
+      { img: "火鍋料/桂冠蝦餃.png", name: "桂冠蝦餃" },
+      { img: "火鍋料/桂冠燕餃.png", name: "桂冠燕餃" }
+    ],
+    daily: [
+      {
+        subCategory: "洗髮精",
+        items: [
+          { img: "洗髮/dove洗髮精.png", name: "DOVE系列" },
+          { img: "洗髮/澡想.png", name: "澡想系列" },
+          { img: "洗髮/澎澎洗髮精.png", name: "澎澎系列" },
+          { img: "洗髮/海倫仙度絲.png", name: "海倫仙度絲系列" },
+          { img: "洗髮/花王洗髮精.png", name: "花王系列" },
+          { img: "洗髮/566洗髮精.png", name: "566系列" },
+          { img: "洗髮/美吾髮 香水系列 無矽靈玻尿酸植萃.png", name: "美吾髮 香水系列" },
+          { img: "洗髮/Dr’s Formula 台塑生醫 .png", name: "Dr’s Formula 台塑生醫系列" },
+          { img: "洗髮/RENE FURTERER 萊法耶 .png", name: "RENE FURTERER 萊法耶系列" },
+          { img: "洗髮/SAHOLEA 森歐黎漾.png", name: "SAHOLEA 森歐黎漾系列" },
+          { img: "洗髮/雪芙蘭洗髮精.png", name: "雪芙蘭系列" }
+        ]
+      },
+      {
+        subCategory: "沐浴乳",
+        items: [
+          { img: "沐浴乳/Dove 多芬 GOFRESH系列沐浴乳.png", name: "DOVE系列" },
+          { img: "沐浴乳/古寶無患子 保水香氛沐浴露.png", name: "古寶無患子 保水香氛系列" },
+          { img: "沐浴乳/Aveeno 艾惟諾 長效燕麥沐浴露.png", name: "艾惟諾 長效燕麥系列" },
+          { img: "沐浴乳/ON THE BODY SPA沐浴露.png", name: "ON THE BODY SPA系列" },
+          { img: "沐浴乳/tsaio 上山採藥 台灣茶系列沐浴.png", name: "tsaio 上山採藥 台灣茶系列" },
+          { img: "沐浴乳/美琪 抗菌沐浴乳.png", name: "美琪 抗菌系列" },
+          { img: "沐浴乳/SEBAMED 施巴 抗乾敏滋潤浴露.png", name: "施巴 抗乾敏滋潤系列" },
+          { img: "沐浴乳/澡享 沐浴乳.png", name: "澡享系列" },
+          { img: "沐浴乳/KOSE natu savon 然植萃 淨白沐浴乳.png", name: "KOSE natu savon 然植萃 淨白系列" },
+          { img: "沐浴乳/日本熊野 馬油沐浴乳.png", name: "日本熊野 馬油沐浴乳" },
+          { img: "沐浴乳/日本熊野 Zero無添加沐浴乳.png", name: "沐浴乳/日本熊野 Zero無添加沐浴乳" },
+        ]
+      },
+      {
+        subCategory: "洗面乳",
+        items: [
+          { img: "洗面乳/肌研 極潤保濕洗面乳.png", name: "肌研 極潤保濕系列" },
+          { img: "洗面乳/專科 超微米潔顏乳.png", name: "專科 超微米潔顏乳系列" },
+          { img: "洗面乳/Bio-essence 碧歐斯 BIO水感舒緩B5潔面霜.png", name: "碧歐斯 BIO水感舒緩B5潔面霜系列" },
+          { img: "洗面乳/CeraVe 適樂膚 溫和洗卸泡沫潔膚乳.png", name: "CeraVe 適樂膚 溫和洗卸泡沫潔膚乳系列" },
+          { img: "洗面乳/Biore 蜜妮洗面乳 蜜妮淨膚鎖水系列.png", name: "Biore 蜜妮洗面乳 蜜妮淨膚鎖水系列" },
+          { img: "洗面乳/JOAJOTA 氧氣洗面乳.png", name: "JOAJOTA 氧氣洗面乳系列" },
+          { img: "洗面乳/SEBAMED 施巴 溫和保濕潔面露或深層淨透潔面露.png", name: "SEBAMED 施巴 溫和保濕潔面露或深層淨透潔面露系列" },
+          { img: "洗面乳/Simple 清妍 潔顏乳.png", name: "清妍 潔顏乳系列" },
+          { img: "洗面乳/tsaio 上山採藥 男性洗顏乳系列.png", name: "上山採藥 男性洗顏乳系列" }
+        ]
+      },
+      {
+        subCategory: "棉花棒",
+        items: [
+          { img: "棉花棒/倍護 特級螺旋棉棒.png", name: "特級螺旋棉棒" },
+          { img: "棉花棒/JOEKI一次性棉棒一次性棉棒.png", name: "一次性棉棒一次性棉棒" },
+          { img: "棉花棒/Easygoo 輕鬆 上潔 雙頭棉花棒.png", name: "上潔 雙頭棉花棒" }
+        ]
+      },
+      {
+        subCategory: "牙刷",
+        items: [
+          { img: "牙刷/3M 8度角潔效抗菌護齦抗敏牙刷.png", name: "3M 8度角潔效抗菌護齦抗敏牙刷" },
+          { img: "牙刷/Colgate 高露潔 強效潔淨牙刷.png", name: "Colgate 高露潔 強效潔淨牙刷" },
+          { img: "牙刷/DARLIE 好來 經典纖柔牙刷.png", name: "DARLIE 好來 經典纖柔牙刷" },
+          { img: "牙刷/EBISU倍護寬頭牙刷系列.png", name: "EBISU倍護寬頭牙刷系列" },
+          { img: "牙刷/LION 獅王 晨醫生專業捷淨牙刷.png", name: "LION 獅王 晨醫生專業捷淨牙刷" },
+          { img: "牙刷/Ora2 愛樂齒 me 微觸感牙刷.png", name: "Ora2 愛樂齒 me 微觸感牙刷" },
+          { img: "牙刷/SENSODYNE 舒酸定 專業抗敏3D薄型刷頭軟毛牙刷.png", name: "SENSODYNE 舒酸定 專業抗敏3D薄型刷頭軟毛牙刷" }
+        ]
+      },
+      {
+        subCategory: "牙膏",
+        items: [
+          { img: "牙膏/台隆手創館 MARVIS義大利精品牙膏.png", name: "MARVIS義大利精品牙膏" },
+          { img: "牙膏/Colgate 高露潔 抗敏感牙膏.png", name: "高露潔 抗敏感牙膏" },
+          { img: "牙膏/Colgate 高露潔 清香特涼薄荷牙膏.png", name: "高露潔 清香特涼薄荷牙膏" },
+          { img: "牙膏/Crest 超值牙膏.png", name: "Crest 超值牙膏" },
+          { img: "牙膏/DARLIE 好來 超氟強化琺瑯質牙膏.png", name: "好來 超氟強化琺瑯質牙膏" },
+          { img: "牙膏/Lab52 齒妍堂 兒童無氟含鈣健齒牙膏.png", name: "齒妍堂 兒童無氟含鈣健齒牙膏" },
+          { img: "牙膏/LION 獅王 固齒佳酵素亮白牙膏.png", name: "獅王 固齒佳酵素亮白牙膏" },
+          { img: "牙膏/LION 獅王 固齒佳酵素淨護牙膏-清涼薄荷.png", name: "獅王 固齒佳酵素淨護牙膏-清涼薄荷" },
+          { img: "牙膏/SENSODYNE 舒酸定 進階護理 專業修復抗敏牙膏.png", name: "舒酸定 進階護理 專業修復抗敏牙膏" }
+        ]
+      },
+      {
+        subCategory: "衛生紙/濕紙巾",
+        items: [
+          { img: "衛生紙濕紙巾/kirkland.png", name: "科克蘭系列" },
+          { img: "衛生紙濕紙巾/舒潔.png", name: "舒潔系列" },
+          { img: "衛生紙濕紙巾/倍潔雅.png", name: "倍潔雅系列" },
+          { img: "衛生紙濕紙巾/春風.png", name: "春風系列" },
+          { img: "衛生紙濕紙巾/厚.png", name: "厚系列" },
+          { img: "衛生紙濕紙巾/朵舒.png", name: "朵舒系列" },
+          { img: "衛生紙濕紙巾/五月花.png", name: "五月花系列" },
+          { img: "衛生紙濕紙巾/hoppi.png", name: "HOPPI系列" },
+          { img: "衛生紙濕紙巾/康乃馨.png", name: "康乃馨系列" },
+          { img: "衛生紙濕紙巾/貝恩.png", name: "貝恩系列" }
+        ]
+      },
+      {
+        subCategory: "衛生棉",
+        items: [
+          { img: "衛生棉/Laurier 蕾妮亞.png", name: "蕾妮亞系列" },
+          { img: "衛生棉/蘇菲.png", name: "蘇菲系列" },
+          { img: "衛生棉/靠得住.png", name: "靠得住系列" },
+          { img: "衛生棉/愛康.png", name: "愛康系列" },
+          { img: "衛生棉/康乃馨衛生棉.png", name: "康乃馨系列" },
+          { img: "衛生棉/好自在.png", name: "好自在系列" }
+        ]
+      },
+      {
+        subCategory: "垃圾袋",
+        items: [
+          { img: "垃圾袋/【妙潔】防漏大師 清潔袋.png", name: "妙潔防漏大師清潔袋" },
+          { img: "垃圾袋/愛家 環保分解袋 清潔袋 垃圾袋.png", name: "愛家環保分解袋" },
+          { img: "垃圾袋/OP 新升級 花香分解垃圾袋.png", name: "花香分解垃圾袋" },
+          { img: "垃圾袋/加連潔 減碳平底清潔袋.png", name: "加連潔減碳平底清潔袋" },
+          { img: "垃圾袋/楓康 超大垃圾袋量販包.png", name: "楓康超大垃圾袋量販包" },
+          { img: "垃圾袋/楓康 環保透明垃圾袋.png", name: "楓康環保透明垃圾袋" },
+          { img: "垃圾袋/驅塵氏 抗蟑防蠅清潔袋.png", name: "驅塵氏抗蟑防蠅清潔袋" },
+          { img: "垃圾袋/家簡塵除 檸檬香氛環保清潔垃圾袋.png", name: "家簡塵除檸檬香氛環保清潔垃圾袋" }
+        ]
+      }
+    ],
+    seasoning: [
+      {
+        subCategory: "糖",
+        items: [
+          { img: "糖/台糖二號砂糖.png", name: "台糖二號砂糖" },
+          { img: "糖/台糖晶冰糖.png", name: "台糖晶冰糖" },
+          { img: "糖/台糖精緻特砂.png", name: "台糖精緻特砂" },
+          { img: "糖/台糖精緻細砂.png", name: "台糖精緻細砂" },
+          { img: "糖/台灣三溫糖.png", name: "台灣三溫糖" },
+          { img: "糖/赤澡糖醇.png", name: "赤澡糖醇" },
+          { img: "糖/紅冰糖.png", name: "紅冰糖" }
+        ]
+      },
+      {
+        subCategory: "鹽",
+        items: [
+          { img: "鹽/日本 天日鹽.png", name: "日本 天日鹽" },
+          { img: "鹽/台鹽 喜馬拉雅手採玫瑰鹽.png", name: "喜馬拉雅手採玫瑰鹽" },
+          { img: "鹽/台鹽 澳洲日曬天然海鹽.png", name: "澳洲日曬天然海鹽" },
+          { img: "鹽/咖樂迪咖啡農場 SPICE UP 大西洋海鹽.png", name: "大西洋海鹽" },
+          { img: "鹽/南極海 天日鹽.png", name: "南極海 天日鹽" },
+          { img: "鹽/統一生機 玫瑰鹽.png", name: "統一生機 玫瑰鹽" },
+          { img: "鹽/Macro 義大利天然日曬海鹽.png", name: "Macro 義大利天然日曬海鹽" },
+          { img: "鹽/米森 安第斯玫瑰鹽.png", name: "米森 安第斯玫瑰鹽" },
+          { img: "鹽/S&B日本 愛思必 S&B 抹茶鹽 調味鹽.png", name: "S&B日本 愛思必 S&B 抹茶鹽" }
+        ]
+      },
+      {
+        subCategory: "胡椒",
+        items: [
+          { img: "胡椒/西班牙卡門 綜合胡椒粒.png", name: "西班牙卡門 綜合胡椒粒" },
+          { img: "胡椒/味好美 自磨七彩胡椒粒.png", name: "味好美 自磨七彩胡椒粒" },
+          { img: "胡椒/阿順師 白胡椒粉.png", name: "阿順師 白胡椒粉" },
+          { img: "胡椒/森果實品 白胡椒原粒.png", name: "森果實品 白胡椒原粒" },
+          { img: "胡椒/森果實品 黑胡椒粗粒.png", name: "白森果實品 黑胡椒粗粒" }
+        ]
+      },
+      {
+        subCategory: "醬油",
+        items: [
+          { img: "醬油/四季.png", name: "四季醬油" },
+          { img: "醬油/平大薄鹽醬油.png", name: "平大薄鹽醬油" },
+          { img: "醬油/四季.png", name: "四季醬油" },
+          { img: "醬油/義美.png", name: "義美醬油" },
+          { img: "醬油/龜甲萬.png", name: "龜甲萬醬油" }
+        ]
+      },
+       {
+        subCategory: "辣椒醬",
+        items: [
+         { img: "辣椒醬/十全富山麻油辣椒醬.png", name: "十全富山麻油辣椒醬" },
+         { img: "辣椒醬/台灣東泉 辣椒醬.png", name: "東泉 辣椒醬" },
+         { img: "辣椒醬/老干媽辣椒醬.png", name: "老干媽辣椒醬" },
+         { img: "辣椒醬/里仁 麻辣醬.png", name: "里仁 麻辣醬" },
+         { img: "辣椒醬/梅山茶油合作社 苦茶油堅果辣椒醬.png", name: "梅山茶油合作社 苦茶油堅果辣椒醬" },
+         { img: "辣椒醬/菇王 香椿辣椒醬 .png", name: "菇王 香椿辣椒醬" },
+         { img: "辣椒醬/義美 朝天辣椒醬.png", name: "義美 朝天辣椒醬" },
+         { img: "辣椒醬/PATCHUN 八珍 特辣辣椒醬.png", name: "八珍 特辣辣椒醬" }
+        ]
+      },
+      {
+        subCategory: "其他",
+        items: [
+          { img: "調味料/味精.png", name: "味精" },
+          { img: "調味料/香油.png", name: "香油" }
+        ]
+      }
+    ]
+  };
+
+// 幫商品加上隨機價格
+function assignRandomPrices(data){
+  for(const category in data){
+    if(Array.isArray(data[category])){
+      data[category].forEach(item => {
+        if(item.items){ // daily 或 seasoning 有 subCategory
+          item.items.forEach(subItem => {
+            subItem.price = Math.floor(Math.random()*271)+30; // 30~300元
+          });
+        }else{
+          item.price = Math.floor(Math.random()*271)+30;
+        }
+      });
+    }
+  }
+}
+
+assignRandomPrices(productsData);
+
+const productsContainer = document.querySelector(".products-container");
+const dailySubcategories = document.querySelector(".daily-subcategories");
+const categoryButtons = document.querySelectorAll(".category-btn");
+const cartBtn = document.getElementById("cartBtn");
+const cartModal = document.getElementById("cartModal");
+const closeCart = document.getElementById("closeCart");
+const cartList = document.getElementById("cartList");
+
+let cart = [];
+
+// 切換分類
+categoryButtons.forEach(btn => {
+  btn.addEventListener("click", () => {
+    categoryButtons.forEach(b=>b.classList.remove("active"));
+    btn.classList.add("active");
+    const category = btn.dataset.category;
+    dailySubcategories.innerHTML = "";
+    dailySubcategories.style.display = "none";
+    if(category === "daily" || category === "seasoning"){
+      dailySubcategories.style.display = "grid";
+      const subs = productsData[category];
+      subs.forEach((sub,idx)=>{
+        const subBtn = document.createElement("button");
+        subBtn.textContent = sub.subCategory;
+        subBtn.addEventListener("click", ()=>showProducts(category,idx));
+        dailySubcategories.appendChild(subBtn);
+      });
+    }else{
+      showProducts(category);
+    }
+  });
+});
+
+// 顯示商品
+function showProducts(category, subIdx=null){
+  productsContainer.innerHTML = "";
+  let items = [];
+  if(subIdx !== null) items = productsData[category][subIdx].items;
+  else items = productsData[category] || [];
+  items.forEach(item => createProductCard(item));
+}
+
+// 建立商品卡片
+function createProductCard(item){
+  const productDiv = document.createElement("div");
+  productDiv.className = "product";
+  
+  const img = document.createElement("img");
+  img.src = item.img;
+  img.onerror = ()=>img.src="default.png";
+  productDiv.appendChild(img);
+  
+  const name = document.createElement("p");
+  name.textContent = item.name;
+  productDiv.appendChild(name);
+  
+  const price = document.createElement("p");
+  price.textContent = "NT$ " + item.price;
+  productDiv.appendChild(price);
+  
+  productDiv.addEventListener("click", ()=>{
+    addToCart(item);
+  });
+  
+  productsContainer.appendChild(productDiv);
+}
+
+// 加入購物車
+function addToCart(item){
+  const existing = cart.find(i => i.name === item.name);
+  if(existing){
+    existing.qty += 1;
+  }else{
+    cart.push({name: item.name, qty:1, price: item.price});
+  }
+  alert(item.name+" 已加入購物車");
+}
+
+// 顯示購物車
+cartBtn.addEventListener("click", ()=>{
+  renderCart();
+  cartModal.style.display="flex";
+});
+
+closeCart.addEventListener("click", ()=>{
+  cartModal.style.display="none";
+});
+
+// 渲染購物車
+function renderCart(){
+  cartList.innerHTML = "";
+  if(cart.length === 0){
+    const li = document.createElement("li");
+    li.textContent = "購物車目前沒有商品";
+    cartList.appendChild(li);
+    return;
+  }
+  
+  cart.forEach((item,idx)=>{
+    const li = document.createElement("li");
+    li.style.display = "flex";
+    li.style.justifyContent = "space-between";
+    li.style.alignItems = "center";
+    li.style.marginBottom = "5px";
+    
+    const text = document.createElement("span");
+    const subtotal = item.qty * item.price;
+    text.textContent = `${item.name} x ${item.qty} - NT$ ${item.price} (小計: NT$ ${subtotal})`;
+    li.appendChild(text);
+    
+    const removeBtn = document.createElement("button");
+    removeBtn.textContent = "刪除";
+    removeBtn.style.marginLeft = "10px";
+    removeBtn.style.background="#e53935";
+    removeBtn.style.color="white";
+    removeBtn.style.border="none";
+    removeBtn.style.borderRadius="5px";
+    removeBtn.style.cursor="pointer";
+    removeBtn.addEventListener("click", ()=>{
+      cart.splice(idx,1);
+      renderCart();
+    });
+    li.appendChild(removeBtn);
+    
+    cartList.appendChild(li);
+  });
+
+  // 顯示總數量 & 總價
+  const totalQty = cart.reduce((sum,i)=>sum+i.qty,0);
+  const totalPrice = cart.reduce((sum,i)=>sum+i.qty*i.price,0);
+  const totalLi = document.createElement("li");
+  totalLi.style.marginTop = "10px";
+  totalLi.style.fontWeight = "bold";
+  totalLi.textContent = `總數量：${totalQty} 件 / 總價：NT$ ${totalPrice}`;
+  cartList.appendChild(totalLi);
+
+  // 清空購物車按鈕
+  const clearBtn = document.createElement("button");
+  clearBtn.textContent = "清空購物車";
+  clearBtn.style.marginTop = "10px";
+  clearBtn.style.background="#f57c00";
+  clearBtn.style.color="white";
+  clearBtn.style.border="none";
+  clearBtn.style.borderRadius="5px";
+  clearBtn.style.cursor="pointer";
+  clearBtn.addEventListener("click", ()=>{
+    cart = [];
+    renderCart();
+  });
+  cartList.appendChild(clearBtn);
+}
+
+// 初始顯示第一個分類
+categoryButtons[0].click();
+</script>
+
+
+<footer>&copy; 737 超商 2026</footer>
+</body>
+</html>
